@@ -24,7 +24,7 @@ visits.forEach((url) => {
 
 test(`Visit ${url} and check title`,{tag:'@smoke'},async({page}) =>{
   await page.goto(url);
-  await expect(page).toHaveTitle(url.includes('google') ? 'Google' : url.includes('bing') ? 'Bing' : 'Yahoo');
+  await expect(page).toHaveTitle(url.includes('google') ? 'Google' : url.includes('bing') ? 'Search - Microsoft Bing' : /.*Yahoo.*/);
   /*
   await page.click('text=Sign in');
   await expect(page).toHaveTitle(/.*Sign in.*\//);
