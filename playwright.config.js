@@ -1,17 +1,23 @@
 import {defineConfig} from 'playwright/test';
 
 export default defineConfig({
-  testDir: './test',
-  timeout: 30000,
-  expect: {
-    timeout: 5000
-  },
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: [
-    ['list'],
-    ['html']
-  ],
+    use: {
+        baseURL: 'https://www.google.com',
+        viewport: {width: 1280, height: 720},
+    },
+    testDir: 'test/e2e',
+    timeout: 30 * 1000,
+    expect: {
+        timeout: 5000
+    },
+    reporter: 'html',
+    projects:[
+        {
+            name: 'chromium',
+            use: { ...devices['ipad-mini'] },
+    
+
+        }
+    ]
+    
 });
